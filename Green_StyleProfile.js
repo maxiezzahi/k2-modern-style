@@ -1,14 +1,38 @@
 /*!
- * Diyar Al Muharraq PSF K2 Single File Theme (teal / gold)
- * Adapted from lowcodelegend/PSFUX-Square for modern Nintex styling.
- * Reference this one JavaScript file from the K2 style profile/header view.
+ * ============================================================
+ *   Diyar Al Muharraq  -  K2 Style Profile (teal / gold)
+ * ============================================================
+ *   Reference this single JavaScript file from the K2 Style
+ *   Profile, or from a header view that loads on every form.
  *
- * NOTE: Background waves removed (orange/purple animated layers).
+ *   ----------------------------------------------------------
+ *   >>>  TO CHANGE THE SIDEBAR LOGO  <<<
+ *   ----------------------------------------------------------
+ *   Edit ONE line: the "logoUrl" value in the CONFIG block a
+ *   few lines below. Paste the full image URL between the
+ *   quotes, for example:
+ *
+ *       logoUrl: "https://your-site.com/path/logo.png",
+ *
+ *   - Use a transparent PNG or an SVG for the cleanest result.
+ *   - Leave it as ""  (empty)  to fall back to the K2 LogoCell
+ *     control instead.
+ *   - To resize the logo or change the white panel behind it,
+ *     edit the  ".psf-sidebar-logo img"  rule in the CSS below.
+ *   ----------------------------------------------------------
+ *
+ *   Currently set to:
+ *       https://www.diyar.bh/images/diyar-new-logo.png
+ *
+ *   Based on PSFUX-Square, adapted for Nintex. Background wave
+ *   layers removed.
  */
 (function (window, document) {
   "use strict";
 
   var CONFIG = {
+    // >>> Change this URL to swap the sidebar logo (see header notes). Empty "" = use K2 LogoCell. <<<
+    logoUrl: "https://www.diyar.bh/images/diyar-new-logo.png",
     logoCellName: "LogoCell",
     kpiViewName: "KPIs",
     requestListViewName: "Requests",
@@ -1310,10 +1334,18 @@ body {
 
     var sidebar = $('<nav id="psf-sidebar" class="psf-sidebar" aria-label="Form navigation"></nav>');
     var logoSpan = $('span[name="' + CONFIG.logoCellName + '"]').first();
-    var logoImage = cloneLogoImage($, logoSpan);
-    if (logoImage.length) {
+    var logoImage;
+    if (CONFIG.logoUrl) {
+      // Use the URL configured at the top of this file.
+      logoImage = $('<img alt="Logo">').attr("src", CONFIG.logoUrl);
       sidebar.append($('<div class="psf-sidebar-logo"></div>').append(logoImage));
-      logoSpan.addClass("psf-header-logo-source").attr("aria-hidden", "true");
+    } else {
+      // Fallback: clone the image from the K2 LogoCell control.
+      logoImage = cloneLogoImage($, logoSpan);
+      if (logoImage.length) {
+        sidebar.append($('<div class="psf-sidebar-logo"></div>').append(logoImage));
+        logoSpan.addClass("psf-header-logo-source").attr("aria-hidden", "true");
+      }
     }
 
     sidebar.append($('<div class="psf-sidebar-tabs"></div>').append(tabs));
